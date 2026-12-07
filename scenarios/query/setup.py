@@ -6,7 +6,7 @@ setup(
     description="A test package with config info to query",
     author="Martijn Faassen",
     author_email="faassen@startifact.com",
-    url="http://dectate.readthedocs.org",
+    url="https://dectate.readthedocs.io",
     license="BSD",
     packages=find_packages(),
     include_package_data=True,

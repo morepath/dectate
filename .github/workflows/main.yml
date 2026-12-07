@@ -35,8 +35,6 @@ jobs:
       - uses: "actions/setup-python@v7"
         with:
           python-version: "${{ matrix.python-version }}"
-          allow-prereleases: true
-          check-latest: true
       - name: "Install dependencies"
         run: python -m pip install --upgrade pip tox tox-gh
       - name: "Run tox targets for ${{ matrix.python-version }}"

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools >= 69"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -25,6 +25,7 @@ classifiers = [
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Development Status :: 5 - Production/Stable",
+    "Typing :: Typed",
 ]
 requires-python = ">= 3.11"
 
@@ -35,7 +36,7 @@ Issues = "https://github.com/morepath/dectate/issues"
 Changelog = "https://github.com/morepath/dectate/blob/master/CHANGES.txt"
 
 [project.optional-dependencies]
-test = ["pytest >= 8", "pytest-env"]
+test = ["pytest >= 9", "pytest-env"]
 coverage = ["pytest-cov"]
 lint = ["ruff"]
 docs = ["sphinx < 9.1"]
@@ -45,14 +46,11 @@ pyright = ["pyright", "pytest"]
 [tool.setuptools.packages]
 find = {}
 
-[tool.setuptools.package-data]
-dectate = ["py.typed"]
-
 [tool.setuptools.dynamic]
 readme = {file = ["README.rst", "CHANGES.txt"]}
 
-[tool.pytest.ini_options]
-minversion = "8.0"
+[tool.pytest]
+minversion = "9.0"
 testpaths = ["dectate"]
 addopts = ["-vv"]
 env = ["RUN_ENV=test"]
@@ -71,7 +69,6 @@ future-annotations = true
 
 [tool.ruff.lint.isort]
 extra-standard-library = ["typing_extensions"]
-known-first-party = ["dectate", "importscan", "reg"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -119,7 +116,7 @@ skip_missing_interpreters = true
 "3.11" = ["py311"]
 "3.12" = ["py312"]
 "3.13" = ["py313"]
-"3.14" = ["py314", "coverage", "lint", "mypy", "pyright"]
+"3.14" = ["py314", "coverage", "lint", "docs", "mypy", "pyright"]
 "3.15" = ["py315"]
 "pypy-3.12" = ["pypy3"]
 
