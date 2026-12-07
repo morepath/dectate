@@ -7,6 +7,10 @@ CHANGES
 - Allow equals signs in command-line query filter values, such as URLs
   containing query parameters.
 
+- Update pre-commit hook and developing documentation.
+
+- Adjust the project and CI setup.
+
 
 1.0.0 (2026-10-10)
 ==================
